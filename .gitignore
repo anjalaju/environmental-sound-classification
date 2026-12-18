@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+.streamlit/secrets.toml
+audio_features.npz
+selected_clips.csv
+sound_model_review.zip
