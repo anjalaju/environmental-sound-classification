@@ -1,10 +1,37 @@
 # Environmental Sound Classification
 
-This project classifies environmental sounds from audio recordings. It includes a Streamlit app for trying the classifier and a series of experiments comparing neural networks with models trained on acoustic features.
-
 ## Latest version · V7
 
-**[Start with the V7 guide](sound_v7/README.md)** to set up the classifier and run the Streamlit app. See [evaluation results](sound_v7/results.csv) for the V7 evaluation data.
+Upload a WAV file to the Streamlit app to classify its first five seconds as **dog bark**, **car horn**, **rain** or **other**. V7 uses mel and MFCC features with kernel ridge regression.
+
+[Start with the V7 guide](sound_v7/README.md) · [Evaluation results](sound_v7/results.csv)
+
+### Launch the V7 app
+
+Run the commands below in PowerShell from the repository root (the folder containing `sound_v7`). If you already have the dependencies and `sound_v7/model.npz`, skip to **Step 3**.
+
+**1. Install the V7 dependencies.** Skip the first command if you already have a working `.venv`.
+
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r sound_v7/requirements.txt
+```
+
+**2. Train the model if it is missing.** GitHub does not include `sound_v7/model.npz`. Download and extract [ESC-50](https://github.com/karolpiczak/ESC-50), review its license and replace the example path with the full path to your extracted `audio` folder. Training writes `model.npz` and replaces `results.csv` in `sound_v7`.
+
+```powershell
+.\.venv\Scripts\python.exe sound_v7/train.py "C:\Datasets\ESC-50\audio"
+```
+
+**3. Start Streamlit.**
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run sound_v7/app.py --server.port 8504
+```
+
+Open [http://localhost:8504](http://localhost:8504) if the browser does not open automatically.
+
+### V7 source files
 
 | Task | V7 files |
 | --- | --- |
@@ -97,27 +124,31 @@ is needed to estimate generalization performance.
 
 ![Rain Spectrogram](rain_spectrogram.png)
 
-## Run the earlier V3 app
+<details>
+<summary>Earlier version · Launch the V3 app (optional)</summary>
+
 
 From the repository root, run the following commands in PowerShell. For V7, use the [V7 guide](sound_v7/README.md).
 
-Create a virtual environment:
+Create a separate environment for V3.
 
 ```powershell
-py -3.10 -m venv .venv
+py -3.10 -m venv .venv-v3
 ```
 
-Install dependencies:
+Install the V3 dependencies.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv-v3\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Launch the V3 app
+Start V3.
 
 ```powershell
-.\.venv\Scripts\python.exe -m streamlit run v3_current/app_candidate.py
+.\.venv-v3\Scripts\python.exe -m streamlit run v3_current/app_candidate.py
 ```
+
+</details>
 
 ## Future Improvements
 
