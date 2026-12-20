@@ -40,6 +40,14 @@ Open [http://localhost:8504](http://localhost:8504) if the browser does not open
 | Train the classifier | [train.py](sound_v7/train.py) |
 | Explore the Streamlit interface | [app.py](sound_v7/app.py) |
 
+## Version History
+
+- **V1:** Baseline CNN model using PyTorch and Mel spectrograms.
+- **V2:** Initial acoustic feature-based classifier.
+- **V3:** Improved acoustic feature-based classifier.
+- **V4–V6:** These versions are not included as separate folders in this repository. V6 serves as the comparison baseline for evaluating the reduction in dog bark false positives.
+- **V7:** Latest classifier using Mel and MFCC features with Kernel Ridge Regression, supporting four sound categories through an interactive Streamlit application.
+
 ## Earlier experiments · V1–V3
 
 The original experiments compared three models on dog barks, car horns and rain. The dataset split, scores and confusion matrix below describe those experiments only.
