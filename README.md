@@ -108,7 +108,7 @@ is needed to estimate generalization performance.
 
 ### Confusion Matrix
 
-![Updated Confusion Matrix](v3_current/confusion_matrix_updated.png)
+![Updated Confusion Matrix]v3_acoustic(/confusion_matrix_updated.png)
 
 ### Mel Spectrograms
 
@@ -145,7 +145,7 @@ Install the V3 dependencies.
 Start V3.
 
 ```powershell
-.\.venv-v3\Scripts\python.exe -m streamlit run v3_current/app_candidate.py
+.\.venv-v3\Scripts\python.exe -m streamlit run v3_acoustic/app_candidate.py
 ```
 
 </details>
